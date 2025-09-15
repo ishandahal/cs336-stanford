@@ -293,12 +293,12 @@ class MultiHeadedAttentionWithRope(nn.Module):
         self.max_seq_len = max_seq_len
 
         # Instantiatie ROPE
-        self.rope = RotaryPositionalEmbedding(
-            theta=self.theta,
-            d_k=self.d_kqv,
-            max_seq_len=self.max_seq_len,
-            device=device,
-        )
+        # self.rope = RotaryPositionalEmbedding(
+        #     theta=self.theta,
+        #     d_k=self.d_kqv,
+        #     max_seq_len=self.max_seq_len,
+        #     device=device,
+        # )
 
     def forward(
         self, x: torch.Tensor, token_positions: torch.Tensor | None = None
@@ -332,14 +332,14 @@ class MultiHeadedAttentionWithRope(nn.Module):
             "b s (h d) -> b h s d",
             h=self.num_heads,
         )
-        key = self.rope(key, token_positions)  # Applying positional embeddings
+        # key = self.rope(key, token_positions)  # Applying positional embeddings
 
         query = rearrange(
             query,
             "b s (h d) -> b h s d",
             h=self.num_heads,
         )
-        query = self.rope(query, token_positions)  # Applying positional embeddings
+        # query = self.rope(query, token_positions)  # Applying positional embeddings
 
         value = rearrange(
             value,
