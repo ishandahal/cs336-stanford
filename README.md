@@ -1,4 +1,15 @@
-# CS336 Spring 2025 Assignment 1: Basics
+# CS336 Spring 2025 Assignment 1: Ablation with no positional encoding.
+
+The purpose of this ablation is to observe the training dynamics without the use of positional encoding. 
+Initially the training did not proceed as expected with nan's appearing in the loss value. I was using the 
+optinal learning rate previously identified which also included learning rate scheduling. Chaning the 
+learning rate to 1e-4 worked to progressively decrease the validation loss. The magnitude of the loss at 2500
+steps is significantly lower (~4.0) than the loss with rope encoding (~2.0). 
+
+The observation is that though training proceeds where validation loss progressively decreases; the training is
+not as efficient requiring much more training iterations to achieve equivalent loss as rope. Looking at the training
+dynamics though possible to train without positional encoding it is still a good idea to include it for efficient
+training dynamics. 
 
 For a full description of the assignment, see the assignment handout at
 [cs336_spring2025_assignment1_basics.pdf](./cs336_spring2025_assignment1_basics.pdf)
